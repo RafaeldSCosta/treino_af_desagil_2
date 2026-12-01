@@ -2,7 +2,11 @@ package br.edu.insper.desagil.pi.camelo;
 
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 public class DataTest {
+    Data d;
+
     @Test
     void diaAcima() {
         d = new Data(2026, 1, 32);
@@ -44,4 +48,28 @@ public class DataTest {
         d = new Data(2026, 12, 32);
         assertEquals(31, d.getDia());
     }
+
+    @Test
+    void tudoAbaixo(){
+        d = new Data(1969, 0, 0);
+        assertEquals(1970, d.getAno());
+        assertEquals(1, d.getMes());
+        assertEquals(1, d.getDia());
+    }
+
+    @Test
+    void mesAcima(){
+        d= new Data(2026, 13, 1);
+        assertEquals(12, d.getMes());
+    }
+
+    @Test
+    void hoje(){
+        d= new Data(2026, 9, 29);
+        assertEquals(2026, d.getAno());
+        assertEquals(9, d.getMes());
+        assertEquals(29, d.getDia());
+        assertEquals(20725, d.timestamp());
+    }
+
 }
