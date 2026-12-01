@@ -23,19 +23,22 @@ public class Item {
         return nome;
     }
 
+    private int devolveMaior(){
+        int maior = 0;
+        for (int i = 1; i < ofertas.size(); i++) {
+            if (ofertas.get(maior) < ofertas.get(i)) {
+                maior = i;
+            }
+        }
+        return maior;
+    }
+
     public void fazLance(Comprador comprador, double oferta) {
         if (oferta < minimo) {
             return;
         }
-
         if (!ofertas.isEmpty()) {
-            int maior = 0;
-            for (int i = 1; i < ofertas.size(); i++) {
-                if (ofertas.get(maior) < ofertas.get(i)) {
-                    maior = i;
-                }
-            }
-            if (oferta <= maior) {
+            if (oferta <= devolveMaior()){
                 return;
             }
         }
@@ -51,13 +54,7 @@ public class Item {
         if (ofertas.isEmpty()) {
             IO.println("Nenhum lance foi feito ainda!");
         } else {
-            int maior = 0;
-            for (int i = 1; i < ofertas.size(); i++) {
-                if (ofertas.get(maior) < ofertas.get(i)) {
-                    maior = i;
-                }
-            }
-            IO.println(compradores.get(maior) + " ofereceu " + ofertas.get(maior) + " (" + momentos.toString() + ")");
+            IO.println(compradores.get(devolveMaior()) + " ofereceu " + ofertas.get(devolveMaior()) + " (" + momentos.toString() + ")");
         }
     }
 }
